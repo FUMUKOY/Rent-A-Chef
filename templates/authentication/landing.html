@@ -1,0 +1,29 @@
+{% extends "authentication/auth.html" %}
+{% load static %}
+{% block title %}Rent A Chef{% endblock %}
+{% block content %}
+<div class = "backcontainer">
+    <center><img src = "{% static 'images/logoJ.png' %}" height = "200px" style = "margin-top: 40px;"></center> 
+    <div class="choice-con">
+    
+        <div id = "dropdown">
+            <a href="{% url 'login-user' %}"><button onclick="myDrop()" class="dropbtn">Login</button></a></a>
+        <!--
+        <div id = "myDropdown" class="dropdown-content">
+            <center><a href ="login.html" style = "text-decoration: none; color: black">Login As Chef</a></center>
+            <center><a href ="login.html" style = "text-decoration: none; color: black">Login As Customer</a></center>
+        </div>  
+        -->
+        </div>
+
+        <div id="signupDropdown">
+            <button onclick="toggleSignUp()" class="dropbtn">Sign Up</button>
+        <div id="signupMenu" class="dropdown-content">
+                <a href="{% url 'chef-signup' %}" style="text-decoration: none; color: black">Sign Up As Chef</a>
+                <a href="{% url 'customer-signup' %}" style="text-decoration: none; color: black">Sign Up As Customer</a>
+        </div>
+    </div>
+
+    </div> 
+</div>    
+{% endblock %}

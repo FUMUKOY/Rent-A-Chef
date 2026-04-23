@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block title %} Booking {% endblock %}
+{% block content %}
+<div class="profile-img2">
+    <a href="{% url 'chef-profile' chef_profile.user.id %}"><img src="{{chef_profile.user.avatar}}" alt="" /></a>
+   
+</div>
+<h3><p>Book Chef {{chef_profile.user.first_name}} {{chef_profile.user.last_name}}</p></h3>
+<div id="calendar-container" style="display: none;">
+    <div id="calendar"></div>
+</div>  
+<section id="form-details">
+    
+    <form method="post" action="">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" class="btn btn-success">
+    </form>
+    
+</section>
+<p style="text-align: center; margin-bottom:10px;">Not happy with the dish options? Make a <a href="{% url 'book-chef' chef_profile.user.id %}">Standard Booking</a></p>
+<div id="calendar-toggle-icon" onclick="toggleCalendar()">
+    <i class="fa fa-calendar"></i> <!-- Font Awesome icon for calendar -->
+</div>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    let calendarEl = document.getElementById("calendar");
+    let calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        events: {
+            url: "{% url 'get_bookings' %}",  // Fetch booked dates via this endpoint
+            method: 'GET',
+            extraParams: {
+                chef_id: {{ chef_profile.user.id }}  // Pass the chef ID to filter bookings
+            }
+        },
+        selectable: true,
+        select: function(info) {
+            // Set the selected date on the form's date field
+            document.getElementById("id_date").value = info.startStr;
+        },
+        eventColor: 'red',  // Booked dates appear in red
+        aspectRatio: 1.5  // Adjust this value as needed
+    });
+    calendar.render();
+});
+
+function toggleCalendar() {
+    const calendarContainer = document.getElementById("calendar-container");
+    if (calendarContainer.style.display === "none" || calendarContainer.style.display === "") {
+        calendarContainer.style.display = "block";  // Show the calendar
+    } else {
+        calendarContainer.style.display = "none";  // Hide the calendar
+    }
+}
+</script>
+</script>
+{% endblock %}

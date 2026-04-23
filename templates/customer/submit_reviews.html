@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}
+Review Chef
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+<form action = "" method = "POST" onsubmit="return showPopUpMessage()">
+    {% csrf_token %}
+    <center><h5>Write A review</h5></center>
+
+    <div>
+<!--Rating stars-->
+<center>How do you rate this chef?</center>
+Star Rating:
+<br>
+
+
+<div class="rate">
+    
+    <input type="radio" name="rating" id="rating5" value="5" required>
+    <label for="rating5" title="stars: 5"></label>
+    <input type="radio" name="rating" id="rating4" value="4" required>
+    <label for="rating4" title="stars: 4"></label>
+    <input type="radio" name="rating" id="rating3" value="3" required>
+    <label for="rating3" title="stars: 3"></label>
+    <input type="radio" name="rating" id="rating2" value="2" required>
+    <label for="rating2" title="stars: 2"></label>
+    <input type="radio" name="rating" id="rating1" value="1" required>
+    <label for="rating1" title="stars: 1"></label>
+
+</div>
+    <br>    
+        Review:
+        <Textarea name = "description" rows = "4" cols = "4" class = "form-control"></Textarea>
+        <br>
+        {% if user.is_authenticated%}
+        <center><input type="submit" value = "Submit Review" class "btn btn-primary" style = "margin-top: 50px;"></center>
+        {% else %}
+        <p>You must be logged in to post a review</p>
+        {% endif %}
+        
+       
+   
+</form>
+</div>
+<!--Links with the alertify script on base.html-->
+{% for flashmsg in messages %}
+        <div class = “alert alert-warning alert-dismissible fade show” role = “alert”>
+            <strong>Hey!</strong> {{ flashmsg }}
+            <button type = “button” class = “btn-close” data-bs-dismiss= “alert” aria-label = “close”></button>
+            </div>
+{% endfor %}
+
+
+
+
+ 
+
+<!-- <script>
+    function showPopUpMessage() {
+        alert("Your review has been submitted successfully!");
+        return true;  // This allows the form to continue submitting
+    }
+</script> -->
+
+ 
+
+{% endblock %} 

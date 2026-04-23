@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Address</h1>
+</div>
+
+<div class="profile-container">
+    <form method="POST" class="account-settings" enctype="multipart/form-data">
+        {% csrf_token %}
+    
+       
+        <div class="form-group ">
+            <!-- Form fields for profile update -->
+            {{ form|crispy }}   <!-- Renders the form fields automatically -->
+    
+            <!-- Confirm changes button -->
+            <input type="submit" class="btn btn-danger m-4" value="Confirm Changes">
+        </div>
+    </form>
+</div>
+{% endblock %}

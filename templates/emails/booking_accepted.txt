@@ -1,0 +1,11 @@
+Dear {{ customer_name }},
+
+Great news! Chef {{ chef_name }} has accepted your booking request for {{ booking_date }}.
+
+Please proceed with the payment of R{{ booking_price }} to confirm your booking.
+
+You can make the payment by visiting your bookings page.
+
+Best regards,
+The Chef Booking Team
+Rent A Chef

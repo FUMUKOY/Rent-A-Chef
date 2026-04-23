@@ -1,0 +1,12 @@
+Dear {{ customer_name }},
+
+Your payment for the booking with Chef {{ chef_name }} has been successfully processed!
+
+Booking Details:
+Date: {{ booking_date }}
+Amount Paid: R{{ booking_price }}
+
+Chef {{ chef_name }} has been notified and is looking forward to serving you.
+
+Best regards,
+The Chef Booking Team

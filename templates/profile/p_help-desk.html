@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}Help Desk{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Help Desk</h1>
+</div>
+
+<div class="FAQ">
+    <h4>Frequently Asked Questions</h4>
+    <div class="faq-list">
+        <!-- General Questions -->
+        <h5>General Questions</h5>
+        <div class="faq-item">
+            <button class="faq-question">What is the Rent a Chef service?</button>
+            <div class="faq-answer">
+                <p>Rent a Chef is a platform where you can hire professional chefs to cook for your events, gatherings, or private dining experiences at your home or venue of choice.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Who are the chefs available on the platform?</button>
+            <div class="faq-answer">
+                <p>We work with experienced chefs, including private chefs, restaurant professionals, and culinary experts. All chefs are vetted to ensure quality service and professionalism.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">What types of cuisine can I choose from?</button>
+            <div class="faq-answer">
+                <p>The chefs offer a variety of cuisines, including Italian, French, Asian, vegan, gluten-free, and more. You can specify your preferences when booking.</p>
+            </div>
+        </div>
+
+        <!-- Booking and Services -->
+        <h5>Booking and Services</h5>
+        <div class="faq-item">
+            <button class="faq-question">How do I book a chef?</button>
+            <div class="faq-answer">
+                <p>Simply select a chef from the app, choose your date and time, and specify your menu preferences. After confirming the details, you can make your payment through the app.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Can I customize the menu?</button>
+            <div class="faq-answer">
+                <p>Yes! Most chefs allow customization to suit your dietary needs or preferences. You can discuss the menu with your selected chef after booking.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">What events do your chefs cater to?</button>
+            <div class="faq-answer">
+                <p>Our chefs can cater for various events, including private dinners, birthdays, weddings, corporate events, and holiday celebrations.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">How far in advance should I book a chef?</button>
+            <div class="faq-answer">
+                <p>We recommend booking at least 7-10 days in advance to ensure availability. However, some chefs may be available for last-minute bookings.</p>
+            </div>
+        </div>
+
+        <!-- Pricing and Payment -->
+        <h5>Pricing and Payment</h5>
+        <div class="faq-item">
+            <button class="faq-question">How is the cost calculated?</button>
+            <div class="faq-answer">
+                <p>The price depends on the chef's experience, the number of guests, the menu, and the event's complexity. You’ll see a breakdown of costs before confirming the booking.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Are there any additional charges?</button>
+            <div class="faq-answer">
+                <p>In some cases, there may be travel fees or ingredient costs. Any extra charges will be clearly communicated before you confirm your booking.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">What payment methods do you accept?</button>
+            <div class="faq-answer">
+                <p>We accept all major credit/debit cards, PayPal, and other secure online payment options available within the app.</p>
+            </div>
+        </div>
+
+        <!-- Cancellations and Refunds -->
+        <h5>Cancellations and Refunds</h5>
+        <div class="faq-item">
+            <button class="faq-question">What is the cancellation policy?</button>
+            <div class="faq-answer">
+                <p>Cancellations made at least 48 hours before the event are eligible for a full refund. For later cancellations, a partial refund may be provided based on the chef’s policy.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Can I reschedule my booking?</button>
+            <div class="faq-answer">
+                <p>Yes, you can reschedule your booking up to 48 hours before the event, subject to the chef's availability.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">What happens if the chef cancels?</button>
+            <div class="faq-answer">
+                <p>If a chef cancels, we will notify you immediately and help you book another available chef or provide a full refund.</p>
+            </div>
+        </div>
+
+        <!-- On the Day of the Event -->
+        <h5>On the Day of the Event</h5>
+        <div class="faq-item">
+            <button class="faq-question">Will the chef bring their own ingredients and equipment?</button>
+            <div class="faq-answer">
+                <p>Chefs typically bring their own ingredients, but you can request to provide them if you prefer. They may use some of your kitchen equipment, so make sure your kitchen is prepared.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">How long will the chef stay?</button>
+            <div class="faq-answer">
+                <p>The chef will arrive early to prepare and stay throughout the meal, including cleanup. The total time depends on the menu and the type of event.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Do I need to clean up after the event?</button>
+            <div class="faq-answer">
+                <p>No! The chef will handle the cleanup related to food preparation. However, you may need to handle other non-catering-related cleanup tasks.</p>
+            </div>
+        </div>
+
+        <!-- Customer Support and Feedback -->
+        <h5>Customer Support and Feedback</h5>
+        <div class="faq-item">
+            <button class="faq-question">How do I contact customer support?</button>
+            <div class="faq-answer">
+                <p>You can reach our support team through the app’s chat feature or by email/phone. We are available 24/7 to assist you.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Can I leave feedback for the chef?</button>
+            <div class="faq-answer">
+                <p>Yes! After your event, you will receive a prompt to rate your experience and leave feedback, helping us maintain high service standards.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Is my information safe on the app?</button>
+            <div class="faq-answer">
+                <p>Yes, we follow strict data protection guidelines to keep your information secure and never share it with third parties without your consent.</p>
+            </div>
+        </div>
+
+        <p>Didn't find your question? Submit it below!</p>
+    </div>
+</div>
+
+<div class="Contact-Us">
+    <h3>Having any problems? Contact Us</h3>
+</div>
+
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<div class="contact-details">
+    <div class="contact-form">
+        {% load crispy_forms_tags %}
+        <form method="POST" class="card d-flex flex-column justify-content-center p-4">
+            {% csrf_token %}
+            {{form|crispy}}
+            <input type="submit" class="btn btn-danger" value="Submit">
+        </form>
+    </div>
+
+    <div>OR</div>
+
+    <div class="card contact-social-media">
+        <p><i class="fa-solid fa-envelope"></i> contactrentachef@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    // JavaScript for FAQ toggle behavior
+    document.querySelectorAll(".faq-question").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = button.nextElementSibling;
+
+            // Toggle display
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+        });
+    });
+</script>
+
+<style>
+    .faq-list {
+        margin-top: 20px;
+    }
+
+    .faq-item {
+        margin-bottom: 10px;
+    }
+
+    .faq-question {
+        width: 100%;
+        text-align: left;
+        background-color: #ff0000;
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .faq-question:hover {
+        background-color: #003366;
+    }
+
+    .faq-answer {
+        display: none;
+        padding: 10px;
+        background-color: #333333; 
+        color: #ffffff; 
+        border-left: 4px solid #ff4d4d;
+    }
+
+    .btn-danger {
+        background-color: #ff4d4d;
+    }
+
+    .btn-danger:hover {
+        background-color: #003366;
+    }
+
+    .contact-social-media p{
+        color:black;
+
+    }
+</style>
+{% endblock %}

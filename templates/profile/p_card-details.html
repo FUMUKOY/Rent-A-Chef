@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>Card Details</h1>
+</div>
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% for card in cards %}
+<div class="card-details">
+    <div class="card-items">
+        {% if card.cardnumber|slice:":1" == "4" %}
+            <i class="fa-brands fa-cc-visa"></i>
+        {% elif card.cardnumber|slice:":2" == "34" or card.cardnumber|slice:":2" == "37" %}
+            <i class="fa-brands fa-cc-american-express"></i>
+        {% elif card.cardnumber|slice:":4" == "6011" %}
+            <i class="fa-brands fa-cc-discover"></i>
+        {% else %}
+            <i class="fa-brands fa-cc-mastercard"></i>
+        {% endif %}
+        <div>
+            <p>{{ card.accountholder }}</p>
+            <p>**** **** **** {{ card.cardnumber|slice:"-4:" }}</p>
+            <p>Expiry Date: {{ card.expirydate|date:"M Y" }}</p> 
+        </div>
+        <form method="POST" action="{% url 'delete_card' card.cardid %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+<div class="card-details">
+    <div class="card-items">
+        <i class="fa-solid fa-plus"></i>
+        <div>
+            <a href="{% url 'add-card' %}"><p>Add Card</p></a>
+        </div>
+    </div>
+</div>
+{% endblock %}

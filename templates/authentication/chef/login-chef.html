@@ -1,0 +1,22 @@
+{% extends "authentication/auth.html" %}
+{% block title %}Rent A Chef{% endblock %}
+{% block content %}
+<div class="backcontainer">
+    <center><img src = "static/images/logoJ.png" height = "300px"></center>
+
+    <div id = "headings">
+        <center><label style = "color: white; font-family: nise; font-size: 30px;">Login as a chef</label></center>
+    </div>
+
+    <center><div class="input-group mb-3" style ="width:500px;">
+    
+        <input type="text" class="form-control" placeholder="Email Address" aria-label="email address" aria-describedby="basic-addon1" style="width: 500px;">
+    </div></center>
+
+    <center> <div class="input-group mb-3" style ="width:500px;">
+
+    <input type="text" class="form-control" placeholder="Enter Password" aria-label="password" aria-describedby="button-addon2">
+    <button class="btn btn-outline-secondary" type="button" id="button-addon2" style = "background-color: white;">Login</button>
+    </div></center>
+</div>  
+{% endblock %}

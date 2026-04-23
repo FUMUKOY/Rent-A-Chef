@@ -1,0 +1,19 @@
+# Ignore sensitive files like .env
+.env
+
+# Ignore local database files (e.g., SQLite)
+*.sqlite3
+
+# Ignore compiled Python files
+__pycache__/
+*.pyc
+
+# Ignore node_modules if you're using them
+node_modules/
+
+# Ignore other unnecessary files
+*.log
+
+# Ignore media and static files
+media/
+static/

@@ -1,0 +1,13 @@
+Dear {{ customer_name }},
+
+Your payment for the booking with Chef {{ chef_name }} has been cancelled.
+
+Booking Details:
+Date: {{ booking_date }}
+Amount: R{{ booking_price }}
+
+If this was not intended, you can try booking again.
+
+Best regards,
+The Chef Booking Team
+Rent A Chef

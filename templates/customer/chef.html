@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Chefs {% endblock %}
+{% block content %}
+<h1 class="menu-title">Chefs</h1>
+<section id = "tabs">
+    {% url 'view-chef' 'all' as view_chef_all %}
+    {% url 'view-chef' '1' as view_chef_italian %}
+    {% url 'view-chef' '3' as view_chef_indian %}
+    {% url 'view-chef' '16' as view_chef_african %}
+    {% url 'view-chef' '5' as view_chef_thai %}
+    {% url 'view-chef' '8' as view_chef_french %}
+    <ul class="nav nav-bar">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == view_chef_all %}active{% endif %}" aria-current="page" href="{{view_chef_all}}">All</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == view_chef_italian %}active{% endif %}" href="{{view_chef_italian}}">Italian</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == view_chef_indian %}active{% endif %}" href="{{view_chef_indian}}">Indian</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == view_chef_african %}active{% endif %}" href="{{view_chef_african}}">African</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == view_chef_thai %}active{% endif %}" href="{{view_chef_thai}}">Thai</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == view_chef_french %}active{% endif %}" href="{{view_chef_french}}">French</a>
+          </li>
+    </ul>
+</section>
+<!--
+<div class="bookingss">
+        <div class="text">
+            <h3>Chef Miguel Ramirez</h3>
+            <p> Speciality: Italian, Mexican</p>
+            <a href="chef_profile.html"><button>View Chef</button></button></a>
+        </div>
+        <div class="image">
+            <img src="https://img.freepik.com/free-photo/portrait-man-smiling-kitchen_23-2150771051.jpg">
+        </div>
+    </div>
+<div class="bookingss">
+        <div class="text">
+            <h3>Chef Miguel Ramirez</h3>
+            <p> Speciality: Italian, Mexican</p>
+            <a href="chef_profile.html"><button>View Chef</button></button></a>
+        </div>
+        <div class="image">
+            <img src="/static/images/robby.jpg">
+        </div>
+    </div>
+-->
+
+<div class="conn">
+    
+    {% for chef in chefs %}
+        <div class="bookingss">
+            <div class="text">
+                <h3>{{chef.user.first_name}} {{chef.user.last_name}}</h3>
+                <p> Speciality: {{chef.get_speciality_display}}</p>
+                <a href="{% url 'chef-profile' chef.user.id %}"><button>View Chef</button></button></a>
+            </div>
+            <div class="image">
+                <img src="{{chef.user.avatar}}">
+            </div>
+        </div>
+        {% empty %}
+        <p>No chef available</p>
+    {% endfor %}
+    
+</div>
+
+
+
+{% endblock %}

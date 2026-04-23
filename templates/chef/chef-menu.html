@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %} Menu {% endblock %}
+{% block content %}
+<section class="menu-section">
+    <div class="status__container">
+        
+        <h1>Current Dishes</h1>
+    
+      </div>
+        
+      <div class="container text-center">
+        <div class="grid-container">
+    
+            {% for dish in dishes %}
+            <div class="card__menu">
+                <a href="{% url 'chef-edit-dish' dish.id %}">
+                <img src="{{dish.dish_img.url}}" alt="Image 4">
+                <div class="overlay">
+                    <h1>{{ dish.dish_name }}: R {{ dish.dish_price }}</h1><br/>
+                    <h4>{{ dish.dish_description }}</h4>
+                    <h4>{{ dish.get_dish_type_display }}</h4>
+                </div>
+                </a>
+            </div>
+    
+            {% empty %}
+            <p>You have no dishes yet.</p>
+    
+            {% endfor %}
+        </div>
+    
+        {% if dishes.count < 15 %}
+            <div class = "update__btn">
+                <div class="">
+                    <a href="{% url 'add-dish' %}"> <button type="button" class="btn btn-danger"  style = "background-color: #B80001">Add Dish</button></a>
+                </div>
+            </div>
+    
+        {% endif %}
+        </div>
+
+<section class="menu-section">
+    <div class="status__container">
+        
+        <h1>Current Menus</h1>
+    
+      </div>
+        
+      <div class="container text-center">
+        <div class="grid-container">
+    
+            {% for menu in menus %}
+            <div class="card__menu">
+                <a href="{% url 'chef-edit-menu' menu.menuid %}">
+                <img src="{{menu.menu_image.url}}" alt="Image 4">
+                <div class="overlay">
+                    <h1>{{ menu.menu_name }}</h1><br/>
+                    <h4>{{ menu.starter }}</h4>
+                    <h4>{{ menu.maincourse }}</h4>
+                    <h4>{{ menu.desert }}</h4>
+                </div>
+                </a>
+            </div>
+    
+            {% empty %}
+            <p>You have no menus yet.</p>
+    
+            {% endfor %}
+        </div>
+    
+        {% if menus.count < 5 %}
+            <div class = "update__btn">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'add-menu' %}"> <button type="button" class="btn btn-danger"  style = "background-color: #B80001">Add Menu</button></a>
+                </div>
+            </div>
+    
+        {% endif %}
+        </div>
+</section>
+{% endblock %}

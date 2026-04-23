@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>Booking History</h1>
+</div>
+<div class="con">
+    {% for booking in bookings %}
+        {% if user.is_customer %}
+            <div class="bookings">
+                <div class="text">
+                    <h3>Chef {{ booking.chefid.user.first_name }} {{ booking.chefid.user.last_name }}</h3>
+                    <p>Speciality: {{ booking.chefid.get_speciality_display }}</p>
+                    <p>Date of Booking: {{booking.date}}</p>
+                    <a href="{% url 'chef-profile' booking.chefid.user.id %}"><button>View Chef</button></a>
+                </div>
+                <div class="image">
+                    <img src="{{ booking.chefid.user.avatar }}" alt="{{ booking.chefid.user.first_name }} {{ booking.chefid.user.last_name }}">
+                </div>
+            </div>
+        {% else %}
+            <div class="bookings">
+                <div class="text">
+                    <h3> {{ booking.customerid.user.first_name }} {{ booking.customerid.user.last_name }}</h3>
+                    <p>Date of Booking: {{booking.date}}</p>
+                </div>
+                <div class="image">
+                    <img src="{{ booking.customerid.user.avatar }}" alt="{{ booking.chefid.user.first_name }} {{ booking.chefid.user.last_name }}">
+                </div>
+            </div>
+        {% endif %}
+    {% empty %}
+    <p>You have no booking history yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

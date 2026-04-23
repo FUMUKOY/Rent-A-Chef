@@ -1,0 +1,21 @@
+{% extends "authentication/auth.html" %}
+{% block title %}Rent A Chef{% endblock %}
+{% block content %}
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="alert {{ message.tags }}">{{ message|safe }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<center><h1 style = "color: white;">Application Pending</h1></center>
+<center><h1 style = "color: white; margin-top:30px;">You can expect a response within the next 24-hours</h1></center>
+
+  <center><div class="spinner-border text-light" role="status"></div>
+      <span class="visually-hidden">Loading...</span>
+    </div></center>
+
+  </div>
+{% endblock %}

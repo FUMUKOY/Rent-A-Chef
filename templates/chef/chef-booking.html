@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %} Chef booking {% endblock %}
+{% block content %}
+<h1 class="menu-title">Pending Bookings</h1>
+{% for booking in bookings %}
+{% if booking.status == 'Pending' %}
+
+<div class="container text-center">  
+    <div class="card" style="width: 1000px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="{{ booking.customerid.user.avatar }}" class="img-fluid rounded-start" alt="..." style="height: 100%; object-fit: cover;">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <p class="p2" style="text-align: left; color: #000000;">Name: {{ booking.customerid.user.first_name }} {{ booking.customerid.user.last_name }}</p>
+                    <p class="p2" style="text-align: left;">Date: {{ booking.date }} {{ booking.time }}</p>
+                    <p class="p2" style="text-align: left;">Price: R {{ booking.price }}</p>
+                    <p class="p2" style="text-align: left;">No. of people: {{ booking.guests }}</p>
+                    
+                    {% if booking.menu == None %}
+                    <p class="p2" style="text-align: left;">Menu: Custom</p>
+                    <p class="p2" style="text-align: left;">Dishes: Starter: {{ booking.starter_dish }} Main: {{ booking.main_dish }} Dessert: {{ booking.dessert_dish }}</p>
+                    {% else %}
+                    <p class="p2" style="text-align: left;">Menu: {{ booking.menu }}</p>
+                    {% endif %}
+                    
+                    <p class="p2" style="text-align: left;">Status: {{ booking.status }}</p>
+                    <p class="p2" style="text-align: left;">Special Requirements: {{ booking.special_requirements }}</p>
+                    <p class="p2" style="text-align: left;">Allergies: {{ booking.allergies }}</p>
+                    
+                    <form action="{% url 'bookings_accepted' booking.bookingid %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary" style="background-color: green; border: green; width: 90px;">Approve</button>
+                    </form>
+                    
+                    <form action="{% url 'rejected-bookings' booking.bookingid %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary" style="background-color: #B80001; border: #B80001; width: 90px;">Reject</button>
+                    </form>  
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% empty %}
+    <p>You have not been booked yet.</p>
+{% endfor %}
+
+{% endblock %}

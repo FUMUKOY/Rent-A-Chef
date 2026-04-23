@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .payment-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        background-color: #f8f9fa;
+    }
+
+    .payment-details {
+        flex: 1;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-section {
+        flex: 0 0 300px;
+    }
+
+    .logo-container {
+        position: sticky;
+        top: 2rem;
+    }
+
+    .logo-container img {
+        width: 100%;
+        height: auto;
+        transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+        transform: scale(1.05);
+    }
+
+    .booking-summary {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .price-breakdown {
+        margin: 2rem 0;
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .price-row:last-child {
+        border-bottom: none;
+    }
+
+    .price-row.total {
+        font-weight: bold;
+        font-size: 1.2em;
+        border-top: 2px solid #eee;
+        margin-top: 1rem;
+        padding-top: 1rem;
+    }
+
+    .chef-details {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .chef-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .booking-info {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #fff;
+        border-radius: 8px;
+    }
+
+    .booking-info p {
+        margin: 0.5rem 0;
+        color: #4a5568;
+    }
+
+    .paypal-section {
+        margin-top: 2rem;
+    }
+
+    .paypal-button {
+        background-color: #0070ba;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .paypal-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .secure-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: #28a745;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .payment-container {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .brand-section {
+            display: none;
+        }
+    }
+</style>
+
+<div class="payment-container">
+    <div class="payment-details">
+        <h1>Complete Your Booking</h1>
+        
+        <div class="booking-summary">
+            <div class="chef-details">
+                {% if chef_profile.profile_picture %}
+                    <img src="{{ chef_profile.profile_picture.url }}" alt="Chef" class="chef-avatar">
+                {% endif %}
+                <div>
+                    <h2>{{ chef_profile.user.first_name }} {{ chef_profile.user.last_name }}</h2>
+                    <p>{{ booking.date|date:"l, F j, Y" }}</p>
+                </div>
+            </div>
+
+            <div class="booking-info">
+                <p><strong>Number of Guests:</strong> {{ booking.guests }}</p>
+                <p><strong>Location:</strong> {{ booking.location }}</p>
+                {% if booking.special_requests %}
+                    <p><strong>Special Requests:</strong> {{ booking.special_requests }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="price-breakdown">
+            <h3>Price Details</h3>
+            <div class="price-row">
+                <span>Original Price (ZAR)</span>
+                <span>R{{ price_zar }}</span>
+            </div>
+            <div class="price-row">
+                <span>Exchange Rate</span>
+                <span>1 USD = R{{ exchange_rate|floatformat:2 }}</span>
+            </div>
+            <div class="price-row total">
+                <span>Total Amount (USD)</span>
+                <span>${{ price_usd }}</span>
+            </div>
+        </div>
+
+        <div class="paypal-section">
+            <form action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post">
+                {{ form.as_p }}
+                <button type="submit" class="paypal-button">
+                    Pay with PayPal
+                </button>
+            </form>
+
+            <div class="secure-badge">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 1L2 3v5c0 4.19 2.85 7.4 6 8.6 3.15-1.2 6-4.41 6-8.6V3L8 1zm0 13.13V3h5v5c0 3.07-2.13 5.64-5 6.13z"/>
+                </svg>
+                Secure Payment Processing
+            </div>
+        </div>
+    </div>
+
+    <div class="brand-section">
+        <div class="logo-container">
+            <img src="{% static 'images/Logo.png' %}" alt="Rent a Chef Logo">
+        </div>
+    </div>
+</div>
+{% endblock %}

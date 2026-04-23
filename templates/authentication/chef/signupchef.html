@@ -1,0 +1,29 @@
+{% extends "authentication/auth.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}Rent A Chef{% endblock %}
+{% block content %}
+<div class="backcontainer">
+  <div class="form-static">
+    <img src = "{% static 'images/logoJ.png' %}">
+    <h3 style = "color: white;">Sign Up As A Chef</h3>
+  </div>
+  
+  <div class="auth-container">
+    <div id ="sigform">
+      <form action ="{% url 'chef-signup' %}" method="POST" enctype="multipart/form-data" >
+        {% csrf_token %}
+        {{form|crispy}}
+        <input type="submit" placeholder="Sign Up">
+        
+      </form>
+     
+      <div class="scroll-indicator"></div>
+      
+    </div>
+    <small class="text-muted">
+      <p>Already have an account? <a href="{% url 'login-user' %}">Login</a></p>
+    </small>
+  </div>
+</div>
+{% endblock %}

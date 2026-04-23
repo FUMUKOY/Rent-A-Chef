@@ -1,0 +1,9 @@
+Dear {{ customer_name }},
+
+Unfortunately, Chef {{ chef_name }} was unable to accept your booking request for {{ booking_date }}.
+
+You can try booking another date or explore other chefs on our platform.
+
+Best regards,
+The Chef Booking Team
+Rent A Chef

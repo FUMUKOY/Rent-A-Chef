@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Your Bookings{% endblock %}
+{% block content %}
+<h1>Current Bookings</h1>
+{% for booking in bookings %}
+<div class="bookings-con">
+    <div class="booking-info">
+      <div class="booking-img">
+        <span><img src="{{booking.customerid.user.avatar}}"></span>
+      </div>
+      <div class="booking-user">
+        <span> {{booking.customerid.user.first_name}} {{booking.customerid.user.last_name}} R{{booking.price}} {{booking.date}}</span>
+      </div>
+      <div class="booking-status">
+        {% if booking.status == 'Pending' %}
+            <div class="status-indicator pending">
+                <i class="fa-solid fa-clock"></i>
+                <span>Pending Chef Confirmation</span>
+            </div>
+            <div class="payment-icon disabled">
+                <i class="fa-solid fa-credit-card"></i>
+            </div>
+        {% elif booking.status == 'Accepted' %}
+            <div class="status-indicator pending">
+                <i class="fa-solid fa-check"></i>
+                <span>Pending Payment Confirmation</span>
+            </div>
+  
+        {% elif booking.status == 'Confirmed' %}
+            <div class="status-indicator completed">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Payment Completed</span>
+            </div>
+        {% elif booking.status == 'Cancelled' %}
+            <div class="status-indicator cancelled">
+                <i class="fa-solid fa-ban"></i>
+                <span>Booking Cancelled</span>
+            </div>
+        {% elif booking.status == 'Rejected' %}
+            <div class="status-indicator rejected">
+                <i class="fa-solid fa-times"></i>
+                <span>Booking Rejected by Chef</span>
+            </div>
+        {% endif %}
+    </div>
+      <div class="icon-container">
+        <a href="{% url 'start-chat' booking.customerid.user.username %}"><i class="fa-regular fa-message"></i></a>
+        <a href="{% url 'report-customer' booking.customerid.user_id %}" ><i class="fa-solid fa-triangle-exclamation"></i></a>
+        <form action="{% url 'chefs-complete-bookings' booking.bookingid %}" method="POST">
+            {% csrf_token %}
+            <button><i class="fa-solid fa-check"></i></button>
+        </form>
+      </div>
+    </div>
+</div>
+<style>
+  .booking-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+  }
+  
+  .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.8rem; /* Smaller padding for compactness */
+      font-size: 0.9rem; /* Reduced font size */
+      border-radius: 3px;
+  }
+  
+  .status-indicator.pending {
+      background-color: #fff3cd;
+      color: #856404;
+  }
+  
+  .status-indicator.accepted {
+      background-color: #d4edda;
+      color: #155724;
+  }
+  
+  .status-indicator.completed {
+      background-color: #cce5ff;
+      color: #004085;
+  }
+  
+  .status-indicator.cancelled {
+      background-color: #f8d7da;
+      color: #721c24;
+  }
+  
+  .status-indicator.rejected {
+      background-color: #dc3545;
+      color: #ffffff;
+  }
+  
+  .payment-icon.disabled {
+      color: #dc3545;
+      opacity: 0.5;
+      cursor: not-allowed;
+      font-size: 0.9rem;
+  }
+  
+  .payment-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem; /* Reduced gap for compactness */
+      padding: 0.3rem 0.8rem; /* Smaller padding */
+      font-size: 0.9rem;
+      background-color: #28a745;
+      color: white;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+  }
+  
+  .payment-button:hover {
+      background-color: #218838;
+  }
+  </style>
+  
+{% empty %}
+    <p>You do not have any current bookings yet.</p>
+{% endfor %}
+{% endblock %}

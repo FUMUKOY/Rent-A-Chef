@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Me</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/logoJ.png' %}">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://unpkg.com/htmx.org/dist/htmx.js"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/ws.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <style type="text/tailwindcss">
+        [x-cloak] { 
+            display: none !important; 
+        }
+        h1 {
+            @apply text-4xl font-bold mb-4
+        }
+        h2 {
+            @apply text-xl font-bold mb-2
+        }
+        p {
+            @apply mb-4
+        }
+        .button, button, [type='submit'], [type='button'] {
+            @apply bg-indigo-600 text-white font-bold px-6 py-4 inline-block 
+            rounded-lg shadow-lg transition-all cursor-pointer
+        }
+        .button:hover, button:hover, [type='submit']:hover, [type='button']:hover {
+            @apply bg-indigo-700
+        }
+        .button:active, button:active, [type='submit']:active, [type='button']:active {
+            @apply scale-95
+        }
+        .button.alert, button.alert {
+            @apply bg-red-700
+        }
+        .button.alert:hover, button.alert:hover {
+            @apply bg-red-600
+        }
+        .button-red {
+            @apply !bg-red-500 hover:!bg-red-600
+        }
+        .button-gray {
+            @apply !bg-gray-300 hover:!bg-[#c3c9d0]
+        }
+        .navitems>li>a {
+            @apply flex items-center gap-2 h-12 px-4 hover:bg-gray-700 rounded-lg;
+        }
+        .hoverlist>* {
+            @apply hover:bg-gray-100 rounded-md transition duration-150;
+        }
+        .hoverlist>*>a {
+            @apply flex items-center p-2;
+        }
+        .highlight {
+            @apply !bg-indigo-100;
+        }
+        .allauth content a {
+            @apply underline underline-offset-2
+        }
+        .allauth content a:hover {
+            @apply text-indigo-500
+        }
+        .allauth form[action="/accounts/signup/"] ul {
+            @apply hidden
+        }
+        .allauth form[action="/accounts/signup/"] ul.errorlist {
+            @apply block
+        }
+        .allauth .helptext {
+            @apply block mt-4
+        }
+        label {
+            @apply hidden
+        }
+        input[type=file] {
+            @apply bg-white pl-0
+        }
+        .textarea, textarea, input {
+            @apply w-full rounded-lg py-4 px-5 bg-gray-100
+        }
+        .errorlist li {
+            @apply p-1 pl-4 border-l-red-500 border-l-4 border-solid mb-2 text-red-500
+        }
+        label[for="id_remember"] {
+            @apply inline-block w-auto mr-2
+        }
+        input[name="remember"] {
+            @apply w-auto
+        }
+        .alert-info { @apply bg-blue-300 }
+        .alert-success { @apply bg-green-400 }
+        .alert-warning { @apply bg-amber-400 }
+        .alert-danger { @apply bg-amber-500 }
+
+        .green-dot {
+            @apply rounded-full bg-green-500 p-1.5
+        }
+        .gray-dot {
+            @apply rounded-full bg-gray-500 p-1.5
+        }
+        .graylight-dot {
+            @apply rounded-full bg-gray-300 p-1.5
+        }
+    </style>
+     <link rel = "stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="{% block class %}{% endblock %}">
+	
+    <section id="header">
+        <a href="{% url 'customer-home' %}"> <img src="{% static 'images/logoJ.png' %}"  height = "50" width ="30" alt = "This is the logo " title="4T's logo" ></a>
+        {% if user.is_authenticated %}
+        {% url 'customer-home' as customer_home_url %}
+        {% url 'view-chef' 'all' as view_chef_url %}
+        {% url 'customer-bookings' as customer_bookings_url %}
+        {% url 'search-chef' as search_chef_url %}
+        {% url 'profile_dashboard' as profile_dashboard_url %}  
+              {% if user.is_customer %}
+              <ul class ="sidebar"> 
+                <li onclick = hideSidebar()><a href = "#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a></li>
+                <li> <a class="{% if request.path == customer_home_url %}active{% endif %}" href="{{ customer_home_url }}"> Home </a></li>
+                <li> <a class="{% if request.path == view_chef_url %}active{% endif %}" href="{{ view_chef_url }}"> Chefs </a></li>
+                <li> <a class="{% if request.path == customer_bookings_url %}active{% endif %}" href="{{ customer_bookings_url }}"> Bookings </a></li>
+                <li ><a class="{% if request.path == search_chef_url %}active{% endif %}" href="{{ search_chef_url }}"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                <li><a class="{% if request.path == profile_dashboard_url %}active{% endif %}" href="{{ profile_dashboard_url }}"><i class="fa-solid fa-user"></i></a></li>
+                <li> <a href="{% url 'user-logout' %}"><button class="btn-logout">Logout</button></i> </a></li>
+                <li> <a>Welcome, {{user.first_name}} {{user.last_name}}</a> </li>
+            </ul>
+                <ul id="navigationBar"> 
+                  <li class = "hideOnMobile"><a class="{% if request.path == customer_home_url %}active{% endif %}" href="{{ customer_home_url }}"> Home </a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == view_chef_url %}active{% endif %}" href="{{ view_chef_url }}"> Chefs </a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == customer_bookings_url %}active{% endif %}" href="{{ customer_bookings_url }}"> Bookings </a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == search_chef_url %}active{% endif %}" href="{{ search_chef_url }}"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == profile_dashboard_url %}active{% endif %}" href="{{ profile_dashboard_url }}"><i class="fa-solid fa-user"></i></a></li>
+                  <li class = "hideOnMobile"><a href="{% url 'user-logout' %}"><button class="btn-logout">Logout</button></a></li>
+                  <li class = "hideOnMobile"><a>Welcome, {{ user.first_name }} {{ user.last_name }}</a></li>
+                  <li class = "menu-button" onclick = showSidebar()><a  href ="#"><svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#5f6368"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a></li>
+              </ul>
+              {% else %}
+                {% url 'chef-home' as chef_home_url %}
+                {% url 'chef-menus' as chef_menu_url %}
+                {% url 'chef-bookings' as chef_pending_booking_url %}
+                {% url 'chefs-accepted-bookings' as chef_accepted_booking_url %}
+                {% url 'profile_dashboard' as profile_dashboard_url %} 
+                
+                  
+
+
+                <ul class = "sidebar">
+                  <li onclick = hideSidebar()><a href = "#"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a></li>
+                  <li> <a href="{% url 'chef-home' %}"> Home </a></li>
+                    <li> <a href="{% url 'chef-menus' %}"> Menus</a></li>
+                    <li><a class="{% if request.path == chef_pending_booking_url %}active{% endif %}" href="{{ chef_pending_booking_url }}">Pending</a></li>
+                    <li><a class="{% if request.path == chef_accepted_booking_url %}active{% endif %}" href="{{ chef_accepted_booking_url }}">Accepted</a></li>
+                    <li> <a href="{% url 'add-menu' %}"> Add Menu </a></li>
+                    <li><a class="{% if request.path == profile_dashboard_url %}active{% endif %}" href="{{ profile_dashboard_url }}"><i class="fa-solid fa-user"></i></a></li>
+                    <li> <a href="{% url 'user-logout' %}"><button class="btn-logout">Logout</button></i> </a></li>
+                    <li> <a>Welcome, Chef {{user.first_name}}</a></li>
+                </ul>
+
+                <ul id="navigationBar"> 
+                  <li class = "hideOnMobile"> <a class="{% if request.path == chef_home_url %}active{% endif %}" href="{{ chef_home_url }}"> Home </a></li>
+                  <li class = "hideOnMobile"> <a class="{% if request.path == chef_menu_url %}active{% endif %}" href="{{ chef_menu_url }}"> Menus</a></li>
+                  <!---<li class="submenu-wrapper"> 
+                    <a class = "hideOnMobile" style = "color: white;">Bookings <span>  </span> 
+                    </a>
+                    <ul class="submenu">
+                      
+                    </ul>
+                  </li>--> 
+                  <li class = "hideOnMobile"><a class="{% if request.path == chef_pending_booking_url %}active{% endif %}" href="{{ chef_pending_booking_url }}">Pending Bookings</a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == chef_accepted_booking_url %}active{% endif %}" href="{{ chef_accepted_booking_url }}">Accepted Bookings</a></li>
+                  <li class = "hideOnMobile"><a class="{% if request.path == profile_dashboard_url %}active{% endif %}" href="{{ profile_dashboard_url }}"><i class="fa-solid fa-user"></i></a></li>
+                  <li class = "hideOnMobile"> <a href="{% url 'user-logout' %}"><button class="btn-logout">Logout</button></i> </a></li>
+                  <li class = "hideOnMobile"> <a>Welcome, Chef  {{user.first_name}}</a></li>
+                  <li class = "menu-button" onclick = showSidebar()><a  href ="#"><svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#5f6368"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a></li>
+                </ul>
+              {% endif %}
+        {% else %}
+            <ul id="navigationBar"> 
+             
+              
+                <a href="{% url 'login-user' %}"><button onclick="myDrop()" class="dropbtn">Login</button></a></a>
+              <button onclick="toggleSignUp()" class="dropbtn">Sign Up</button>
+              <div id="signupMenu" class="dropdown-content">
+                      <a href="{% url 'chef-signup' %}" style="text-decoration: none; color: black">Sign Up As Chef</a>
+                      <a href="{% url 'customer-signup' %}" style="text-decoration: none; color: black">Sign Up As Customer</a>
+              </div>
+              
+            </ul>
+
+        {% endif %}
+                 
+      </div>
+    </section>
+
+   {% block layout %}
+   {% endblock %}
+   {% block javascript %}{% endblock %}
+   <script src="https://kit.fontawesome.com/333aea3e12.js" crossorigin="anonymous"></script>
+   <script>
+    
+        function showSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'flex'
+        }
+
+        function hideSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'none'
+        }
+
+
+
+
+
+        function handleClick(event) { 
+        const sidebar = document.querySelector('.sidebar');
+        if (sidebar.style.display !== 'none') { 
+
+            
+
+
+            // Determine the position of the click 
+            const clickX = event.clientX; 
+            //const clickY = event.clientY;
+            //const threshold = window.innerwidth * 2/3; 
+            const sidebarRect = sidebar.getBoundingClientRect();
+
+            
+            if (clickX <= sidebarRect.left){
+                hideSidebar();
+            } 
+            
+        }
+        }
+
+            document.addEventListener("click", handleClick);
+        
+            function showSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'flex'
+      }
+      
+      function hideSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'none'
+      }
+   </script>
+</body>
+</html>

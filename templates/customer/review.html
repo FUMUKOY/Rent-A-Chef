@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %} Review {% endblock %}
+{% block content %}
+
+<style>
+  /* Embedded CSS */
+  .reviews {
+      display: flex;
+      justify-content: center;
+  }
+  .reviews i {
+      font-size: 2rem;
+      color: grey;
+      cursor: pointer;
+      padding: 0 0.2rem;
+  }
+  .reviews i.selected {
+      color: gold;
+  }
+</style>
+
+<!-- <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const reviews = document.querySelector('.reviews');
+      const stars = reviews.querySelectorAll('i');
+      const rating = reviews.getAttribute('data-rating');
+
+      // Highlight stars based on the initial rating
+      highlightStars(rating);
+
+      stars.forEach(star => {
+          star.addEventListener('click', () => {
+              const value = star.getAttribute('data-value');
+              highlightStars(value);
+          });
+      });
+
+      function highlightStars(rating) {
+          stars.forEach(star => {
+              if (star.getAttribute('data-value') <= rating) {
+                  star.classList.add('selected');
+              } else {
+                  star.classList.remove('selected');
+              }
+          });
+      }
+  });
+</script> -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const reviewsList = document.querySelectorAll('.reviews');
+    reviewsList.forEach(reviews => {
+      const stars = reviews.querySelectorAll('i');
+      const rating = reviews.getAttribute('data-rating');
+      highlightStars(stars, rating);
+
+      stars.forEach(star => {
+        star.addEventListener('click', () => {
+          const value = star.getAttribute('data-value');
+          highlightStars(stars, value);
+        });
+      });
+    });
+
+    function highlightStars(stars, rating) {
+      stars.forEach(star => {
+        if (star.getAttribute('data-value') <= rating) {
+          star.classList.add('selected');
+        } else {
+          star.classList.remove('selected');
+        }
+      });
+    }
+  });
+</script>
+
+<section id="testimonals">
+      <div class="testimonals-heading">
+        <h1>Reviews</h1>
+      </div>
+  <!-- testimonal-box-contaier-->
+  
+ <div class="testimonal-box-container">
+      <!--BOX-1-->
+      {% for review in reviews%}
+        <div class="testimonal-box">        
+          <!-- top-->
+            <div class="box-top"> 
+              <!-- profile-->
+                <div class="profile">
+                  <!-- image-->
+                    <div class="profile-img">
+                      <img src ="{{review.customerid.user.avatar}}" alt=""/>
+
+                    </div>
+                  <!-- name-->
+                  
+                    <div class="name-user">               
+                      <span> {{review.customerid.user.first_name}}</span>
+                    </div>
+
+                </div>
+
+
+                <!-- reviews-->
+                
+                  <div class="reviews" data-rating="{{ review.rating }}">
+                    <i class="fas fa-star" data-value="1"></i>
+                    <i class="fas fa-star" data-value="2"></i>
+                    <i class="fas fa-star" data-value="3"></i>
+                    <i class="fas fa-star" data-value="4"></i>
+                    <i class="fas fa-star" data-value="5"></i>
+                  </div>            
+              
+            </div>
+            <!-- Comments-->
+              <div class="client-comment"> 
+                <p> 
+                  {{review.description}}
+                </p>
+              </div>
+            </div>
+          {% empty %}
+              <p>Chef has not been reviewed yet.</p>
+           
+      {% endfor %}
+            
+        </div> 
+      
+   <!-- </div>  
+      <br></br>
+      <br></br>
+  </div>-->
+</section>   
+
+{% endblock %}

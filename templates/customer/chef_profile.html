@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Chef {{chef_profile.user.first_name}}  {{chef_profile.user.last_name}} {% endblock %}
+{% block content %}
+<section id="blog">
+    <div class="blog-box">
+        <div class="blog-img">
+            <img src="{{chef_profile.user.avatar}}" alt="">
+        </div>
+        <div class="blog-details">
+            <p> <span> Service Description: </span> The chef brings all ingredients, prepares the meal in your kitchen, serves each dish, and cleans your kitchen before leaving. All you have to do is to relax and enjoy a culinary experience.</p>
+            <h2> Chef {{chef_profile.user.first_name}}  {{chef_profile.user.last_name}}</h2>
+            <h3> Speciality: {{chef_profile.get_speciality_display}} </h3>
+
+            <br>
+            <p style = color:red> Report Chef <a href="{% url 'report-chef' chef_profile.user.id %}"> <span class="material-symbols-outlined">report</span> </a></p>
+        </div> 
+    </div>
+
+    <div class = "blog-details2"> 
+    <hr>
+        <h1> About me </h1>
+        <p>
+            {{chef_profile.description}}
+        </p>
+
+    </hr>
+    </div>
+    <div class="men">'
+        <h1>The Menu Price Includes: </h1>
+        <ul id="menu-li">
+            <li>All the ingredients </li>
+            <li>Your chef traveling fee (If the venue falls within the chef working areas) </li>
+            <li>The cooking of all the dishes</li>
+            <li>The entire service </li>
+            <li>The cleaning service</li> 
+        </ul>
+    </div>
+    
+</section>
+
+
+<section id="dish-section">
+    <h1 class="menu-title">My Dishes: </h1>
+    <button id="prev-button" onclick="scrollLeft()">&#10094;</button>
+    
+    <div class="dish-cont">
+        {% for dish in chef_dishes %}
+        <div class="dish-details">
+            <img src="{{dish.dish_img.url}}" alt="Image 4">
+                <div class="overlay">
+                    <h1>{{ dish.dish_name }}: R {{ dish.dish_price }}</h1><br/>
+                    <h4>{{ dish.dish_description }}</h4>
+                    <h4>{{ dish.get_dish_type_display }}</h4>
+                </div>
+        </div>
+        {% empty %}
+        <p style = "color: #000000;">Chef does not have any dishes yet.</p>
+        {% endfor %}
+    </div>
+
+    <button id="next-button" onclick="scrollRight()">&#10095;</button>
+</section>
+
+
+<h1 class="menu-title">My Menus: </h1>
+<section  id = "menu">
+   
+    {% for menu in chef_menus %}
+        <div class="menu-containers">
+            
+            
+            <div class="menu-image-placeholder">
+                    {% if menu.menu_image %}
+                        <img src="{{ menu.menu_image.url }}" alt="Menu Image" id="menu-image">
+                    {% else %}
+                    <img src="{% static 'images/dinning.jpg' %}" alt="Placeholder Image" id="menu-image">
+                    {% endif %}
+            </div>
+            
+            <div class="menu-description">
+                <div class="menu-description">
+                    <div class="menu-title-price">
+                        <h2 class="menu-price"> Menu {{menu.menuid}}: R{{menu.price}}</h2>
+                    </div>
+                    <h5>Starter: {{menu.starter}}</h5>
+                    <p>{{menu.starter_description}}.</p><br>
+                    <h5>Main: {{menu.maincourse}}</h5> 
+                    <p>{{menu.maincourse_description}}.</p><br>
+                    <h5>Dessert: {{menu.desert}}</h5> 
+                    <p>{{menu.desert_description}}.</p>
+                </div>
+            </div>
+            
+        </div>
+    {% empty %}
+        <p style = "color: #000000;">Chef does not have any menus yet.</p>
+    {% endfor %}
+
+</section>
+<div class="menu-buttons">
+    <a href = "{% url 'review-chef' chef_profile.user.id %}"><button class="btn-review">Check Reviews</button></a><!--<br>-->
+    <!--<br>-->
+    <a href = "{% url 'submit_review' chef_profile.user.id %}"><button class="btn-book">Leave a Review</button></a>
+    <!--<br>-->
+    <!--<br>-->
+    <a href="{% url 'book-chef' chef_profile.user.id %}"><button class="btn-book" >Book Chef</button></a>
+    </div>
+    <!--<br>-->
+    <!--<br>-->
+</div>   
+{% endblock %}

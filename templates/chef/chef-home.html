@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block content %}
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="alert {{ message.tags }}">{{ message|safe }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<!--<div class="status__container">
+        
+    
+
+
+    
+    <h1>Status: Available</h1>
+    <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+    
+
+</div> -->
+
+    <div class="menu-title">Home</div>
+    <div class="container text-center">
+        
+        <div class="grid-container">
+            <div class="card__menu">
+                <a href= {% url 'chef-menus' %}> <!--"location.href={% url 'chef-menus' %}"-->
+                <img src="{% static 'images/pexels-padrechaks-28573375.jpg' %}" alt="Image 1">
+                <div class="overlay"><h1>Menu</h1></div>
+                </a>
+            </div>
+            <div class="card__menu">
+                <a href= {% url 'chef-bookings' %}> <!--a onclick = "location.href='chef-booking.html'"-->
+                <img src="{% static 'images/pexels-dmitri-koshelev-232225758-28524737.jpg' %}" alt="Image 2">
+                <div class="overlay"><h1>Bookings</h1></div>
+                </a>
+            </div>
+        </div>
+        </div>
+           <!-- <div class="p-2 g-col-6">
+                <a onclick = "location.href='bookings.html'">
+                    <div class="card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="assets/44fac96b-213a-4fdc-99d0-2c909723177c.jpeg" class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Bookings</h5>
+                                    <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti voluptas praesentium a consequatur voluptatum quis, iste quod! Obcaecati cum praesentium saepe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>-->
+        </div>
+
+
+   
+    
+    <!--
+    class="card__menu">
+                <a href= {% url 'chef-bookings'%}>
+      
+    
+    <div class="grid-container">
+        <div class="card__menu">
+            <a href= "{% url 'chef-menus' %}">
+            <img src="static/images/pexels-padrechaks-28573375.jpg" alt="Image 1">
+            <div class="overlay"><h1>Menu</h1></div>
+            </a>
+        </div>
+        <div class="card__menu">
+            <a onclick = "location.href='bookings.html'">
+            <img src="static/images/pexels-dmitri-koshelev-232225758-28524737.jpg" alt="Image 2">
+            <div class="overlay"><h1>Bookings</h1></div>
+            </a>
+        </div>
+    </div>
+    </div> -->
+{% endblock %}

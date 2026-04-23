@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Profile Dashboard{% endblock %}
+{% block content %}
+<h1 class="menu-title">Profile</h1>
+<div class="profile-con">
+    <div class="profile-details">
+        <div class="profile-items">
+            <ul>
+                <li>
+                    <a href="{% url 'profile' %}">
+                        <i class="icon fa-solid fa-user"></i>
+                        Account
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'location' %}">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Location
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'booking_history' %}">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Booking History
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'card_details' %}">
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        Card Details
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'settings' %}">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'help_desk' %}">
+                        <i class="fa-solid fa-comment"></i>
+                        Help Desk
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </li>
+               
+            </ul>
+        </div>
+    </div>
+    <div>
+        
+    </div>
+    <form method="POST" action="{% url 'user-logout' %}" class="d-flex justify-content-center p-4">
+        {% csrf_token %}
+        <input type="submit" class="btn btn-danger" value="Logout">
+    </form>
+</div>
+{% endblock %}

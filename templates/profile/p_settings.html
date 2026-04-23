@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>Settings</h1>
+</div>
+
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="POST" class="card d-flex flex-column justify-content-center p-4">
+    {% csrf_token %}
+    {{ form.old_password }}
+    {{ form.new_password1 }}
+    {{ form.new_password2 }}
+    <input type="submit" name="change_password" class="btn btn-danger" value="Change Password">
+</form>
+
+<div class="delete">
+    <form method="POST" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" name="delete_account"><i class="fa-solid fa-user-minus"></i> Delete Account</button>
+    </form>
+</div>
+{% endblock %}

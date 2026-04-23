@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} Search {% endblock %}
+{% block content %}
+<h1 class="menu-title">Search Chefs</h1>
+<form class="d-flex mx-auto" role="search" style="max-width: 400px; margin-top: 10px;" method="POST" action ="{% url 'search-chef' %}">
+    {% csrf_token %}
+ 
+    <input class="form-control me-2" type="search" placeholder="Search for Chefs or Cuisine" name="searched" aria-label="Search"
+    style="background-color:#B80001; color:white; caret-color:white; flex: 1;">
+    <button class="btn btn-outline-secondary" type="submit" style="background-color:#B80001;color:white;">Search</button>
+  </form>
+<div style="margin: 200px">
+    <centre>
+        {% if searched %}
+            <h1> You searched for {{searched }}</h1>
+            <br/>
+            <div class="conn">
+                {% for stat in status %}
+                    
+                    <div class="bookingss">
+                        <div class="text">
+                            <h3>{{stat.chefid.user.first_name}} {{stat.chefid.user.last_name}}</h3>
+                            <p> Speciality: {{stat.chefid.user.get_speciality_display}}</p>
+                            <a href="{% url 'chef-profile' stat.chefid.user.id %}"><button>View Chef</button></button></a>
+                        </div>
+                        <div class="image">
+                            <img src="{{stat.chefid.user.avatar}}">
+                        </div>
+                    </div>
+                       
+                    {% empty %}
+                    <p class = "p2" style = "color = #000000; size = 25px ">The chef you searched for is not available!</p>
+                {% endfor %}     
+            </div>     
+        {% else %}
+            <h1> Hey you forgot to search for a chef... </h1>
+        {% endif %}
+    </centre>
+</div>
+ 
+{% endblock %}
